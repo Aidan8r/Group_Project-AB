@@ -33,25 +33,38 @@ def addRecords():
         except ValueError:
             print("Please enter a quantity price.\n")
 
-    records = open("records.txt", "w")
-    records.write(f"{orderNum:5}{name:20}{email:25}{quantity:10}")
+    records = open("records.txt", "a")
+    records.write(f"{orderNum:5}{name:20}{email:25}{quantity:10}\n")
     records.close()
-    records = open("records.txt", "r")
-    records.readline()
-    records.close()
+    # records = open("records.txt", "r")
+    # print(records.readline())
+    # records.close()
 
 
 
 # View Records --------------------------------------------------------------------
 def viewRecords():
-    # Code
-    print("2")
+    records = open("records.txt", "r")
+    print("\n\n\n\n")
+    print(records.read())
+    records.close()
+    print("\n\n\n\n")
 
 
 # Search Record by ID --------------------------------------------------------------------
 def searchRecords():
-    # Code
-    print("3")
+    while True:
+        try:
+            search = input("Please enter the ID Number of your order:\n")
+            break
+        except ValueError:
+            print("Please enter a valid ID.\n")
+
+    records = open("records.txt", "r")
+    for line_num, line in enumerate(records.readlines()):
+        if search in line:
+            print(f"\n\n{line}")
+
 
 
 # Update Records --------------------------------------------------------------------
@@ -70,7 +83,7 @@ def deleteRecords():
 #                                       Main Menu
 # **************************************************************************************
 while True:
-    print("=== MENU ===")
+    print("\n\n=== MENU ===")
     print("1. Add Record")
     print("2. View Records")
     print("3. Search Record by ID")
@@ -96,7 +109,9 @@ while True:
     elif choice == 5:
         deleteRecords()
     elif choice == 6:
-            break
+        records = open("records.txt", "w")
+        records.write("")
+        break
     orderNum += 1
 
 
