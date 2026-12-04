@@ -81,7 +81,6 @@ def updateRecords():
         for line_num, line in enumerate(records.readlines()):
             if search in line:
                 records.close()
-                lines
                 records = open("records.txt", "w")
                 print(f"\n\n{line}")
                 confirm = input("Do you wish to update this record? (Y/N):\n")
