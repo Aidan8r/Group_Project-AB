@@ -25,15 +25,17 @@ def addRecords():
             email = input("Please enter your email for record:\n")
             break
         except ValueError:
-            print("Please enter a email price.\n")
+            print("Please enter a valid email.\n")
     while True:
         try:
             quantity = int(input("Please enter quantity for record:\n"))
             break
         except ValueError:
-            print("Please enter a quantity price.\n")
-
-    records = open("records.txt", "a")
+            print("Please enter a valid quantity.\n")
+    if orderNum == 100000:
+        records = open("records.txt", "w")
+    else:
+        records = open("records.txt", "a")
     records.write(f"{orderNum:5}{name:20}{email:25}{quantity:10}\n")
     records.close()
     # records = open("records.txt", "r")
@@ -66,11 +68,50 @@ def searchRecords():
             print(f"\n\n{line}")
 
 
-
+****************************************WORKING ON THIS RN*********************************************
 # Update Records --------------------------------------------------------------------
 def updateRecords():
-    # Code
-    print("4")
+    while True:
+        try:
+            search = input("Please enter the ID Number of the order you'd like to update:\n")
+        except ValueError:
+            print("Please enter a valid ID.\n")
+
+        records = open("records.txt", "r")
+        for line_num, line in enumerate(records.readlines()):
+            if search in line:
+                records.close()
+                lines
+                records = open("records.txt", "w")
+                print(f"\n\n{line}")
+                confirm = input("Do you wish to update this record? (Y/N):\n")
+                if confirm.lower() == "y":
+                    while True:
+                        try:
+                            name = input("Please enter name for record:\n")
+                            break
+                        except ValueError:
+                            print("Please enter a valid name.\n")
+                    while True:
+                        try:
+                            email = input("Please enter your email for record:\n")
+                            break
+                        except ValueError:
+                            print("Please enter a valid email.\n")
+                    while True:
+                        try:
+                            quantity = int(input("Please enter quantity for record:\n"))
+                            break
+                        except ValueError:
+                            print("Please enter a valid quantity.\n")
+                    line = f"{orderNum:5}{name:20}{email:25}{quantity:10}"
+                    print(f"\n\n{line}")
+        break
+
+
+
+
+
 
 
 # Delete Records --------------------------------------------------------------------
