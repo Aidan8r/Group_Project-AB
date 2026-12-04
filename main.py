@@ -1,9 +1,11 @@
 
+#Clear the Files
+
+records = open("records.txt", "w")
+records.write("")
+
 # Vars
 orderNum = 100000
-# Variables x y and z are placeholders for the information
-# stored in the records file until we decide on a theme, then
-# they will be renamed appropriately
 name = ''
 email = ''
 quantity = ''
@@ -32,15 +34,9 @@ def addRecords():
             break
         except ValueError:
             print("Please enter a valid quantity.\n")
-    if orderNum == 100000:
-        records = open("records.txt", "w")
-    else:
-        records = open("records.txt", "a")
+    records = open("records.txt", "a")
     records.write(f"{orderNum:5}{name:20}{email:25}{quantity:10}\n")
     records.close()
-    # records = open("records.txt", "r")
-    # print(records.readline())
-    # records.close()
 
 
 
@@ -66,25 +62,30 @@ def searchRecords():
     for line_num, line in enumerate(records.readlines()):
         if search in line:
             print(f"\n\n{line}")
+    records.close()
 
 
-#****************************************WORKING ON THIS RN*********************************************
+
 # Update Records --------------------------------------------------------------------
 def updateRecords():
-    while True:
         try:
             search = input("Please enter the ID Number of the order you'd like to update:\n")
         except ValueError:
             print("Please enter a valid ID.\n")
 
+        #save file as list
+        with open("Records.txt", "r") as file:
+            lst = file.readlines()
         records = open("records.txt", "r")
+        #search for id given
         for line_num, line in enumerate(records.readlines()):
             if search in line:
                 records.close()
-                records = open("records.txt", "w")
+                #let user confirm
                 print(f"\n\n{line}")
                 confirm = input("Do you wish to update this record? (Y/N):\n")
                 if confirm.lower() == "y":
+                    #take new values
                     while True:
                         try:
                             name = input("Please enter name for record:\n")
@@ -103,9 +104,22 @@ def updateRecords():
                             break
                         except ValueError:
                             print("Please enter a valid quantity.\n")
-                    line = f"{orderNum:5}{name:20}{email:25}{quantity:10}"
-                    print(f"\n\n{line}")
-        break
+
+                    #update new line in the list
+                    lst[line_num] = f"{search:5}{name:20}{email:25}{quantity:10}\n"
+                    #write new file using our updated list
+                    records = open("records.txt", "w")
+                    records.writelines(lst)
+                    records.close()
+
+                    #bugtesting code
+
+                    # records = open("records.txt", "r")
+                    # print("\n\n\n\n")
+                    # print(records.read())
+                    # records.close()
+                    # print("\n\n\n\n")
+
 
 
 
